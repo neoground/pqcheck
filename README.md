@@ -106,7 +106,7 @@ Linux is the primary target. macOS, BSD, and WSL are supported on a best-effort 
 ```sh
 pqcheck example.org                        # HTTPS
 pqcheck example.org --ssh                  # SSH
-pqcheck mail.example.org --mail             # Standard mail endpoints
+pqcheck mail.example.org --mail            # Standard mail endpoints
 pqcheck --local                            # Local client capabilities
 pqcheck example.org --quick                # Default negotiation only
 ```
