@@ -4,11 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-VERSION="$(python3 -c '
-import tomllib
-with open("pyproject.toml", "rb") as f:
-    print(tomllib.load(f)["project"]["version"])
-')"
+VERSION="$(python3 -c 'from pqcheck import __version__; print(__version__)')"
 
 if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     echo "Unsupported release version: $VERSION" >&2

@@ -38,17 +38,15 @@ jobs:
       - name: Verify release version
         shell: bash
         run: |
-          VERSION="$(python -c '
-          import tomllib
-          with open("pyproject.toml", "rb") as f:
-              print(tomllib.load(f)["project"]["version"])
-          ')"
+          VERSION="$(python -c 'from pqcheck import __version__; print(__version__)')"
 
           if [[ "$GITHUB_REF_TYPE" != "tag" ||
                 "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
             echo "Git tag must match v$VERSION"
             exit 1
           fi
+
+          echo "Building pqcheck $VERSION"
 
       - name: Install packaging tools
         run: |
