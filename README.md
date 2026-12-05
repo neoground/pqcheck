@@ -31,50 +31,73 @@ A hybrid key exchange can coexist with a classical signature, a failed certifica
 
 ## Quick start
 
-Download the release assets from the [GitHub Releases page](../../releases/latest).
+Download the latest version from the [GitHub Releases page](../../releases/latest).
 
-If the release includes the standalone executable and its checksum manifest, download both into the same directory, then run:
+pqcheck is available as a standalone executable, a portable `.tar.gz` archive, and native Debian and RPM packages. All distributions are architecture-independent.
+
+### Debian / Ubuntu
+
+Download the `.deb` package and install it:
 
 ```sh
-sha256sum -c SHA256SUMS
+sudo apt install ./pqcheck_*_all.deb
+```
+
+### Fedora / RHEL-compatible distributions
+
+Download the `.rpm` package and install it:
+
+```sh
+sudo dnf install ./pqcheck-*.noarch.rpm
+```
+
+Both native packages install pqcheck into `/usr/bin` and automatically resolve the required dependencies.
+
+### Standalone executable
+
+For Arch Linux, Alpine, other distributions, or installation without root privileges, download `pqcheck` and `SHA256SUMS` into the same directory:
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS
 chmod +x pqcheck
 ./pqcheck --local
-./pqcheck example.org
 ```
 
-Alternatively, unpack the release's source ZIP and enter its top-level directory. The executable is included:
-
-```sh
-(cd dist && sha256sum -c SHA256SUMS)
-chmod +x dist/pqcheck
-./dist/pqcheck --local
-./dist/pqcheck example.org
-install -Dm755 dist/pqcheck ~/.local/bin/pqcheck
-```
-
-To install a separately downloaded executable into your user PATH:
+Optionally, install it into your user PATH:
 
 ```sh
 install -Dm755 pqcheck ~/.local/bin/pqcheck
 ```
 
-Ensure `~/.local/bin` is on your `PATH`. All subsequent examples assume `pqcheck` is available there or elsewhere on your `PATH`.
+Ensure `~/.local/bin` is on your `PATH`.
 
-The executable is a Python **zipapp**, not a bundled Python interpreter or a statically linked cryptographic client. No pip installation, virtual environment or package downloads are needed to run it once the prerequisites below are installed.
+The portable `.tar.gz` archive contains the same executable alongside the documentation and license.
+
+The executable is a Python **zipapp**. It does not bundle a Python interpreter or cryptographic clients. No pip installation, virtual environment, or third-party Python dependencies are required.
 
 ## Requirements
 
-Python **3.10+**, plus the native client appropriate to the service being inspected: `openssl` for TLS and `ssh` for SSH.
+- Python **3.10+**
+- OpenSSL for TLS inspection
+- OpenSSH client for SSH inspection
+
+Native DEB and RPM packages automatically install the required dependencies through the system package manager. The following commands are intended for standalone installations:
 
 | Platform | Install prerequisites |
 |---|---|
 | Debian / Ubuntu | `sudo apt install python3 openssl openssh-client` |
 | Fedora / RHEL | `sudo dnf install python3 openssl openssh-clients` |
-| Arch | `sudo pacman -S --needed python openssl openssh` |
+| Arch Linux | `sudo pacman -S --needed python openssl openssh` |
 | openSUSE Tumbleweed | `sudo zypper install python3 openssl openssh-clients` |
-| Alpine | `apk add python3 openssl openssh-client-default` |
+| Alpine Linux | `apk add python3 openssl openssh-client-default` |
 
-Check that the Python interpreter is at least 3.10. OS release, distribution patches and OpenSSL provider configuration affect availability. On older releases, use a current distribution in a separate testing environment to obtain a second vantage point. Linux is the target. macOS, BSD and WSL depend on their installed clients. See the [verification record](docs/verification.md) for what was exercised for this build.
+Only the native client appropriate to the inspected protocol is required when running the standalone executable.
+
+The availability of post-quantum algorithms depends on the installed cryptographic clients, distribution patches, and provider configuration. Installing the prerequisites does not necessarily enable post-quantum cryptography on older systems.
+
+Use `pqcheck --local` to discover the cryptographic capabilities available on your machine.
+
+Linux is the primary target. macOS, BSD, and WSL are supported on a best-effort basis, depending on their installed clients. See the [verification record](docs/verification.md) for tested environments.
 
 ## Examples
 
