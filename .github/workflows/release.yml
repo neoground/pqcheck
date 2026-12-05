@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Build and prepare release
+    needs: check
+    runs-on: ubuntu-26.04
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Verify release version
+        shell: bash
+        run: |
+          VERSION="$(python -c '
+          import tomllib
+          with open("pyproject.toml", "rb") as f:
+              print(tomllib.load(f)["project"]["version"])
+          ')"
+
+          if [[ "$GITHUB_REF_TYPE" != "tag" ||
+                "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "Git tag must match v$VERSION"
+            exit 1
+          fi
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ruby ruby-dev build-essential rpm \
+            openssl openssh-client
+
+          sudo gem install fpm \
+            --version 1.17.0 \
+            --no-document
+
+      - name: Build release artifacts
+        run: bash scripts/package.sh
+
+      - name: Verify release artifacts
+        run: |
+          cd release
+
+          sha256sum -c SHA256SUMS
+
+          ./pqcheck --version
+          ./pqcheck --local --json | python -m json.tool > /dev/null
+
+          tar -tzf *.tar.gz
+          dpkg-deb --info *.deb
+          rpm -qip *.rpm
+
+      - name: Test Debian package installation
+        run: |
+          sudo apt-get install -y ./release/*.deb
+          /usr/bin/pqcheck --version
+          /usr/bin/pqcheck --local --json |
+            python -m json.tool > /dev/null
+          sudo apt-get remove -y pqcheck
+
+      - name: Test RPM package installation
+        run: |
+          docker run --rm \
+            -v "$PWD/release:/release:ro" \
+            fedora:latest \
+            bash -euc '
+              dnf install -y /release/*.rpm
+              pqcheck --version
+              pqcheck --local --json |
+                python3 -m json.tool > /dev/null
+              dnf remove -y pqcheck
+            '
+
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/* \
+            --verify-tag \
+            --generate-notes \
+            --title "pqcheck $GITHUB_REF_NAME" \
+            --draft
