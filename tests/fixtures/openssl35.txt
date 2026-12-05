@@ -1,0 +1,9 @@
+SSL_connect:SSLv3/TLS read finished
+SSL_connect:SSLv3/TLS write finished
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 18 (self-signed certificate)
+DONE

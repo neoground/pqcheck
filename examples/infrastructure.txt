@@ -1,0 +1,6 @@
+# Replace these documentation endpoints with authorized targets.
+https://www.example.org
+ssh://[2001:db8::10]:2222
+submission://mail.example.org
+imaps://mail.example.org
+

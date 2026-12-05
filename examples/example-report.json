@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "tool_version": "1.0.0",
+  "generated_at": "2026-12-05T00:25:42.784990+00:00",
+  "local": {
+    "os": "fixture",
+    "architecture": "fixture",
+    "python": "3.12",
+    "limitations": [
+      "Synthetic documentation example."
+    ]
+  },
+  "endpoints": [
+    {
+      "target": {
+        "service": "https",
+        "host": "example.org",
+        "port": 443,
+        "address": "example.org",
+        "sni": "example.org",
+        "identity": "example.org"
+      },
+      "status": "success",
+      "default_kex": "hybrid_pq",
+      "pq_support": "supported",
+      "classical_fallback": "not_tested",
+      "server_authentication": "classical",
+      "trust": "verification_failed",
+      "user_authentication": "not_applicable",
+      "algorithm_status": "RFC 10024",
+      "observations": [
+        {
+          "test": "default",
+          "status": "success",
+          "elapsed_ms": 10,
+          "offered": [],
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "signature": "rsa_pss_rsae_sha256",
+          "digest": "SHA256",
+          "trust": "verification_failed",
+          "reason": null,
+          "certificates": [],
+          "banner": null,
+          "server_sig_algs": [],
+          "limitations": [],
+          "command": []
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "AUTH_MIGRATION",
+          "message": "Plan server signature migration separately from key exchange."
+        },
+        {
+          "code": "TRUST",
+          "message": "Check the identity, expiry and local trust store."
+        }
+      ],
+      "optional_service": false,
+      "unmet_requirements": []
+    }
+  ],
+  "summary": {
+    "endpoints": 1,
+    "default_pq_kex": 1,
+    "pq_server_authentication": 0,
+    "classical_fallback_accepted": 0,
+    "inconclusive": 0
+  }
+}

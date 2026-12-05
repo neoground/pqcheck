@@ -1,0 +1,532 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pqcheck report v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "local": {
+      "type": "object",
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ssh": {
+          "type": "object",
+          "required": [
+            "path",
+            "version"
+          ],
+          "properties": {
+            "path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "default_groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "signatures": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "openssl": {
+          "type": "object",
+          "required": [
+            "path",
+            "version"
+          ],
+          "properties": {
+            "path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "default_groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "signatures": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "os",
+        "architecture",
+        "python",
+        "limitations"
+      ]
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              },
+              "service": {
+                "enum": [
+                  "ssh",
+                  "https",
+                  "tls",
+                  "smtp",
+                  "smtps",
+                  "submission",
+                  "imap",
+                  "imaps",
+                  "pop3",
+                  "pop3s"
+                ]
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "sni": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "identity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "host",
+              "address",
+              "service",
+              "port",
+              "sni",
+              "identity"
+            ]
+          },
+          "status": {
+            "enum": [
+              "success",
+              "partial",
+              "connection_refused",
+              "timeout",
+              "dns_error",
+              "unreachable",
+              "protocol_error",
+              "handshake_failed",
+              "missing_dependency",
+              "local_unsupported",
+              "kex_rejected",
+              "version_rejected",
+              "offer_declined",
+              "not_tested",
+              "error"
+            ]
+          },
+          "optional_service": {
+            "type": "boolean"
+          },
+          "default_kex": {
+            "enum": [
+              "classical",
+              "hybrid_pq",
+              "pq",
+              "unknown",
+              "not_tested"
+            ]
+          },
+          "pq_support": {
+            "enum": [
+              "supported",
+              "not_observed",
+              "inconclusive",
+              "not_tested",
+              "local_unsupported"
+            ]
+          },
+          "classical_fallback": {
+            "enum": [
+              "accepted",
+              "rejected_tested",
+              "not_tested",
+              "inconclusive"
+            ]
+          },
+          "server_authentication": {
+            "enum": [
+              "classical",
+              "hybrid_pq",
+              "pq",
+              "unknown",
+              "not_tested"
+            ]
+          },
+          "trust": {
+            "enum": [
+              "verified",
+              "verification_failed",
+              "unverified",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "user_authentication": {
+            "enum": [
+              "not_tested",
+              "not_applicable"
+            ]
+          },
+          "algorithm_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "success",
+                    "partial",
+                    "connection_refused",
+                    "timeout",
+                    "dns_error",
+                    "unreachable",
+                    "protocol_error",
+                    "handshake_failed",
+                    "missing_dependency",
+                    "local_unsupported",
+                    "kex_rejected",
+                    "version_rejected",
+                    "offer_declined",
+                    "not_tested",
+                    "error"
+                  ]
+                },
+                "elapsed_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "offered": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "protocol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cipher": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "signature": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "trust": {
+                  "enum": [
+                    "verified",
+                    "verification_failed",
+                    "unverified",
+                    "unknown",
+                    "not_applicable"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "certificates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "subject": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "issuer": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "expires": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "public_key": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "bits": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "issuer_signature": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "subject_alt_names": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "subject",
+                      "issuer",
+                      "expires",
+                      "public_key",
+                      "bits",
+                      "issuer_signature",
+                      "subject_alt_names"
+                    ]
+                  }
+                },
+                "banner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "server_sig_algs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "command": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "test",
+                "status",
+                "elapsed_ms",
+                "offered",
+                "protocol",
+                "cipher",
+                "group",
+                "signature",
+                "digest",
+                "trust",
+                "reason",
+                "certificates",
+                "banner",
+                "server_sig_algs",
+                "command"
+              ]
+            }
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "unmet_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "status",
+          "optional_service",
+          "default_kex",
+          "pq_support",
+          "classical_fallback",
+          "server_authentication",
+          "trust",
+          "user_authentication",
+          "algorithm_status",
+          "observations",
+          "recommendations"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "endpoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "default_pq_kex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pq_server_authentication": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classical_fallback_accepted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inconclusive": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "endpoints",
+        "default_pq_kex",
+        "pq_server_authentication",
+        "classical_fallback_accepted",
+        "inconclusive"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool_version",
+    "generated_at",
+    "local",
+    "endpoints",
+    "summary"
+  ]
+}

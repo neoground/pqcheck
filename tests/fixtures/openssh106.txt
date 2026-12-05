@@ -1,0 +1,6 @@
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.6
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-mldsa44-ed25519
+debug1: SSH2_MSG_NEWKEYS received
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,rsa-sha2-256>
+pqcheck@example.org: Permission denied (publickey).

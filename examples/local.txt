@@ -1,0 +1,11 @@
+pqcheck 1.0.0  |  Post-quantum readiness
+
+Local environment
+  System              Windows AMD64 / Python 3.12.16
+  openssl
+    OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+  PQ groups
+    MLKEM512, MLKEM768, MLKEM1024, SecP256r1MLKEM768, X25519MLKEM768,
+    SecP384r1MLKEM1024
+  ssh                 OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2
+  PQ groups           none discovered

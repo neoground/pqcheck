@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqcheck"
+dynamic = ["version"]
+description = "Inspect negotiated post-quantum key exchange and server authentication"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Sarah Robin, Neoground GmbH"}]
+dependencies = []
+
+[project.urls]
+Homepage = "https://neoground.com"
+Author = "https://sarah-robin.com"
+
+[project.scripts]
+pqcheck = "pqcheck.cli:main"
+
+[tool.setuptools]
+packages = ["pqcheck"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pqcheck.__version__"}

@@ -1,0 +1,1 @@
+All .txt fixtures here are synthetic, abbreviated native diagnostics. They model field layouts and negative cases without storing real certificates, session material or server identifiers. Loopback integration tests exercise unedited client output in memory.

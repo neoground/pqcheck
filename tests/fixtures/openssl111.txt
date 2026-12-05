@@ -1,0 +1,9 @@
+SSL_connect:SSLv3/TLS write finished
+SSL_connect:SSLv3/TLS read finished
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: ECDH, prime256v1, 256 bits
+Verification: OK
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES128-GCM-SHA256
+Verify return code: 0 (ok)
+DONE
