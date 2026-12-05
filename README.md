@@ -15,7 +15,7 @@ Modern SSH and TLS implementations can negotiate post-quantum cryptography. But 
 A hybrid key exchange can coexist with a classical signature, a failed certificate check and a working classical fallback. Each gets its own result.
 
 <p align="center">
-  <img src="docs/terminal.png" alt="pqcheck terminal preview: hybrid ML-KEM key exchange on a public HTTPS endpoint" width="880">
+  <img src="docs/terminal.webp" alt="pqcheck terminal preview: hybrid ML-KEM key exchange on a public HTTPS endpoint" width="880">
 </p>
 
 [Quick start](#quick-start) · [Examples](#examples) · [Interpret the results](#read-the-report) · [Automation](#automation) · [Methodology](docs/methodology.md)
