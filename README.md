@@ -179,12 +179,10 @@ The question is not whether a system can be declared universally quantum-safe. I
 
 ### Companion articles
 
-<!-- PUBLICATION TODO: replace the two homepage destinations below with the canonical article URLs. Titles are editorial working titles. -->
-
 | Article | Focus |
 |---|---|
-| [When Cryptographic Assumptions Meet Accelerating Intelligence](https://sarah-robin.com) | Sarah Robin — mathematical discovery, technological acceleration and digital trust. |
-| [Post-Quantum Security: What Your Infrastructure Needs Now](https://neoground.com) | Neoground — practical migration guidance, infrastructure measurements and the story behind pqcheck. |
+| [AI, Quantum Computing, and the End of Cryptographic Complacency](https://sarah-robin.com/blog/ai-cryptography-post-quantum-security) | Sarah Robin — mathematical discovery, technological acceleration and digital trust. |
+| [Post-Quantum Security: Your Infrastructure May Already Be Ready](https://neoground.com/en/blog/post-quantum-security-infrastructure) | Neoground — practical migration guidance, infrastructure measurements and the story behind pqcheck. |
 
 ### Technical resources
 
@@ -210,4 +208,3 @@ Designed and developed by [Sarah Robin](https://sarah-robin.com) at [Neoground](
 
 **MIT licensed.** See [LICENSE](LICENSE).
 
-*Because cryptographic assumptions have an expiration date.*
